@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+  <defs>
+    <linearGradient id="pA" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#E6A3B0"/>
+      <stop offset=".55" stop-color="#F4C9D0"/>
+      <stop offset="1" stop-color="#FDF0F2"/>
+    </linearGradient>
+    <linearGradient id="pB" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#EDB6C0"/>
+      <stop offset=".6" stop-color="#F9DCE1"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="pC" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#DE95A4"/>
+      <stop offset=".5" stop-color="#F0BCC5"/>
+      <stop offset="1" stop-color="#FBE6EA"/>
+    </linearGradient>
+    <radialGradient id="gold" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#FFF1CF"/>
+      <stop offset=".45" stop-color="#DDB774"/>
+      <stop offset="1" stop-color="#A9823F"/>
+    </radialGradient>
+    <radialGradient id="pearl" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".5" stop-color="#F6D6DC"/>
+      <stop offset="1" stop-color="#D99AA7"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9A15B" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#C9A15B"/>
+      <stop offset="1" stop-color="#C9A15B" stop-opacity="0"/>
+    </linearGradient>
+    <!-- pétala apontando para cima, base em (0,0) -->
+    <path id="petal" d="M0 0 C-30 -36 -27 -98 0 -136 C27 -98 30 -36 0 0Z"/>
+    <path id="petalFlat" d="M0 0 C-22 -18 -40 -58 -6 -120 C18 -86 26 -34 0 0Z"/>
+  </defs>
+
+  <!-- ondas douradas -->
+  <g transform="translate(240 262)">
+    <ellipse rx="210" ry="44" stroke="url(#ring)" stroke-width="1.4" opacity=".45"/>
+    <ellipse rx="160" ry="33" stroke="url(#ring)" stroke-width="1.6" opacity=".7"/>
+    <ellipse rx="112" ry="23" stroke="#C9A15B" stroke-width="1.6" opacity=".85"/>
+  </g>
+
+  <g transform="translate(240 250)">
+    <!-- pétalas abertas para os lados (camada de trás) -->
+    <g fill="url(#pC)" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1">
+      <use href="#petalFlat" transform="rotate(-78) scale(1.25 1.05)"/>
+      <use href="#petalFlat" transform="scale(-1 1) rotate(-78) scale(1.25 1.05)"/>
+      <use href="#petal" transform="rotate(-56) scale(1.1)"/>
+      <use href="#petal" transform="rotate(56) scale(1.1)"/>
+    </g>
+    <!-- camada do meio -->
+    <g fill="url(#pA)" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1">
+      <use href="#petal" transform="rotate(-36) scale(1.08)"/>
+      <use href="#petal" transform="rotate(36) scale(1.08)"/>
+      <use href="#petal" transform="rotate(-16) scale(1.14)"/>
+      <use href="#petal" transform="rotate(16) scale(1.14)"/>
+    </g>
+    <!-- camada da frente -->
+    <g fill="url(#pB)" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.2">
+      <use href="#petal" transform="rotate(-24) scale(.82)"/>
+      <use href="#petal" transform="rotate(24) scale(.82)"/>
+      <use href="#petal" transform="scale(.95)"/>
+    </g>
+    <!-- pétalas inferiores, em primeiro plano -->
+    <g fill="url(#pA)" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1">
+      <use href="#petalFlat" transform="rotate(-104) scale(1 .8)"/>
+      <use href="#petalFlat" transform="scale(-1 1) rotate(-104) scale(1 .8)"/>
+    </g>
+    <!-- miolo dourado -->
+    <g fill="url(#gold)">
+      <ellipse cx="0" cy="-14" rx="20" ry="9"/>
+      <circle cx="-14" cy="-22" r="4.5"/><circle cx="-5" cy="-27" r="4.5"/><circle cx="6" cy="-27" r="4.5"/>
+      <circle cx="15" cy="-22" r="4.5"/><circle cx="0" cy="-20" r="5.5"/>
+    </g>
+  </g>
+
+  <!-- pérolas -->
+  <circle cx="74" cy="92" r="17" fill="url(#pearl)"/>
+  <circle cx="420" cy="118" r="11" fill="url(#gold)"/>
+  <circle cx="392" cy="236" r="8" fill="url(#pearl)"/>
+  <circle cx="98" cy="232" r="6" fill="url(#gold)"/>
+</svg>

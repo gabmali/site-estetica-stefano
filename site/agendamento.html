@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agendar horário | Emanuelle Stefano · Estética em Barueri</title>
+<meta name="description" content="Agende online: escolha o procedimento, o dia e o horário de preferência e envie seu pedido pelo WhatsApp. Clínica de estética em Barueri.">
+<meta name="theme-color" content="#FFFAF8">
+<link rel="icon" href="assets/img/logo-es.svg" type="image/svg+xml">
+<!-- ATIVAR quando o site tiver domínio (trocar [SEU-DOMINIO]): <link rel="canonical" href="https://[SEU-DOMINIO].com.br/agendamento.html"> -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Agendar horário | Emanuelle Stefano · Estética em Barueri">
+<meta property="og:description" content="Escolha seus procedimentos, o dia e o horário de preferência e envie seu pedido pelo WhatsApp.">
+<!-- ATIVAR com o domínio: <meta property="og:image" content="https://[SEU-DOMINIO].com.br/img/espaco-sala.jpg"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="agendamento">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="Emanuelle Stefano, página inicial"><img class="logo-mark" src="assets/img/logo-es.svg" alt="" width="48" height="48"><span><b>Emanuelle Stefano</b><small>Estética e Saúde</small></span></a>
+    <ul class="menu" id="menu">
+      <li><a href="index.html" data-page="inicio">Início</a></li>
+      <li><a href="tratamentos.html" data-page="tratamentos">Tratamentos</a></li>
+      <li><a href="resultados.html" data-page="resultados">Resultados</a></li>
+      <li><a href="sobre.html" data-page="sobre">Sobre</a></li>
+      <li><a href="contato.html" data-page="contato">Contato</a></li>
+      <li class="menu-cta"><a href="agendamento.html" data-page="agendamento">Agendar horário</a></li>
+    </ul>
+    <a class="btn btn-primary" href="agendamento.html">Agendar horário</a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="page-hero">
+  <img class="hero-lotus" src="assets/img/lotus.svg" alt="" aria-hidden="true" width="480" height="360">
+  <div class="wrap">
+    <nav class="crumbs reveal" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><span>Agendamento</span></nav>
+    <span class="eyebrow reveal">Agendamento</span>
+    <h1 class="reveal d1">Monte o seu <em class="gold">horário</em></h1>
+    <p class="lead reveal d2">Escolha os procedimentos, o dia e os horários que ficam melhores para você. Seu pedido chega pronto no WhatsApp da Emanuelle, que confirma a disponibilidade com você.</p>
+  </div>
+</section>
+
+<section class="booking">
+  <div class="wrap booking-grid">
+    <form class="bk-form" id="bkForm" novalidate>
+      <fieldset class="bk-step reveal">
+        <legend><span class="bk-num">1</span>Como podemos te chamar?</legend>
+        <label class="bk-field">
+          <span>Seu nome</span>
+          <input type="text" id="bkName" name="nome" autocomplete="name" placeholder="Nome e sobrenome" required maxlength="60">
+        </label>
+        <p class="bk-error" data-err="nome" hidden>Digite o seu nome para continuarmos.</p>
+      </fieldset>
+
+      <fieldset class="bk-step reveal">
+        <legend><span class="bk-num">2</span>Quais procedimentos você deseja?</legend>
+        <p class="bk-hint">Toque na lista e escolha o procedimento. Se quiser mais de um, é só adicionar outro.</p>
+        <label class="bk-field bk-select"><span class="sr-only">Procedimento</span><select id="bkProcSel"></select></label>
+        <ul class="bk-chosen" id="bkChosen" aria-live="polite"></ul>
+        <p class="bk-error" data-err="procs" hidden>Escolha pelo menos um procedimento.</p>
+      </fieldset>
+
+      <fieldset class="bk-step reveal">
+        <legend><span class="bk-num">3</span>Qual dia fica melhor?</legend>
+        <p class="bk-hint">Atendimento de segunda a sexta. Deslize para ver mais dias.</p>
+        <p class="closed-note" data-until="2027-01-01T23:59:59-03:00">Recesso de fim de ano: não haverá atendimento nos dias 24/12, 25/12 e 01/01.</p>
+        <p class="bk-promo-note" id="bkPromoNote" hidden>Você escolheu um combo da promoção: os atendimentos da promoção vão até 23/12.</p>
+        <div class="bk-days" id="bkDays" role="radiogroup" aria-label="Dia de preferência"></div>
+        <label class="bk-check"><input type="checkbox" id="bkFlex"> <span>Tenho flexibilidade: se esse dia estiver cheio, posso em outro dia da semana</span></label>
+        <p class="bk-error" data-err="dia" hidden>Escolha um dia de preferência.</p>
+      </fieldset>
+
+      <fieldset class="bk-step reveal">
+        <legend><span class="bk-num">4</span>Quais horários você consegue?</legend>
+        <p class="bk-hint" id="bkTimeHint">Escolha o período e depois até 3 horários.</p>
+        <div class="bk-period-tabs" id="bkPeriodTabs" role="radiogroup" aria-label="Período"></div>
+        <div class="bk-periods" id="bkPeriods"></div>
+        <label class="bk-check"><input type="checkbox" id="bkAny"> <span>Qualquer horário nesse dia</span></label>
+        <p class="bk-error" data-err="hora" hidden>Escolha pelo menos um horário ou marque "Qualquer horário".</p>
+      </fieldset>
+
+      <fieldset class="bk-step reveal">
+        <legend><span class="bk-num">5</span>Quer contar mais alguma coisa? <small>(opcional)</small></legend>
+        <label class="bk-field">
+          <span class="sr-only">Observação</span>
+          <textarea id="bkNote" rows="3" maxlength="300" placeholder="Ex.: é a minha primeira vez, prefiro horário de almoço…"></textarea>
+        </label>
+        <p class="bk-hint bk-hint-after">Não é necessário informar dados de saúde aqui. Se for preciso, a Emanuelle conversa com você no atendimento.</p>
+      </fieldset>
+    </form>
+
+    <aside class="bk-summary reveal d1" aria-live="polite">
+      <h2>Seu pedido</h2>
+      <div id="bkSummary" class="bk-sum-body"><p class="bk-empty">Escolha os procedimentos para ver o resumo.</p></div>
+      <button type="submit" form="bkForm" class="btn btn-primary bk-send" data-wa-icon>Enviar pedido pelo WhatsApp</button>
+      <p class="bk-note">A Emanuelle confirma a disponibilidade pelo WhatsApp. O horário fica reservado só depois da confirmação.</p>
+      <p class="bk-note small">Ao enviar, você concorda com o uso desses dados somente para o seu agendamento. Eles não ficam guardados no site e vão apenas na mensagem do WhatsApp.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="index.html"><img class="logo-mark" src="assets/img/logo-es.svg" alt="" width="48" height="48"><span><b>Emanuelle Stefano</b><small>Estética e Saúde</small></span></a>
+        <p>Cuidado com a pele e o bem-estar em Barueri e região.</p>
+      </div>
+      <div><h4>Navegue</h4><ul>
+        <li><a href="tratamentos.html">Tratamentos</a></li><li><a href="resultados.html">Resultados</a></li>
+        <li><a href="sobre.html">Sobre</a></li><li><a href="contato.html">Contato</a></li><li><a href="agendamento.html">Agendar horário</a></li></ul></div>
+      <div><h4>Atendimento</h4><ul>
+        <li>Seg a sex · 9h às 18h</li><li><a data-maps href="#" target="_blank" rel="noopener">R. Mar da Galiléia, 337<br>Jardim Flórida · Barueri, SP</a></li><li>Estacionamento no local</li></ul></div>
+      <div><h4>Fale comigo</h4><ul>
+        <li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp · (11) 97181-1444</a></li>
+        <li><a data-ig href="#" target="_blank" rel="noopener">@esteticaemanuellestefano</a></li>
+        <li><a data-google href="#" target="_blank" rel="noopener">★ 5,0 · Avaliações no Google</a></li>
+        <li><button class="linkish" data-cookie-prefs>Preferências de cookies</button></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Emanuelle Stefano · Estética e Saúde</span><span>Os resultados variam de pessoa para pessoa.</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/agendamento.js"></script>
+</body>
+</html>

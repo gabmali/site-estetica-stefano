@@ -1,0 +1,10 @@
+# arquivos locais / de trabalho que não fazem parte do site
+.claude/
+fotos-nao-usadas/
+logos/
+prompt_site_clinica.md
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,23 @@
+# Emanuelle Stefano · Estética e Saúde
+
+Site oficial da clínica de estética Emanuelle Stefano, em Barueri/SP.
+
+## Páginas
+- **Início:** apresentação com flor de lótus em 3D, procedimentos em carrossel, resultados e depoimentos
+- **Tratamentos:** catálogo completo com descrição, benefícios, duração e valores
+- **Resultados:** fotos reais de antes e depois (limpeza de pele e massagem modeladora)
+- **Sobre:** a profissional, o espaço e avaliações de clientes
+- **Contato:** endereço, mapa, horários, formas de pagamento e dúvidas frequentes
+- **Agendamento:** a cliente escolhe procedimento, dia e horário, e o pedido chega pronto no WhatsApp
+
+## Tecnologias
+HTML, CSS e JavaScript puros, sem etapa de build. Cena 3D feita com Three.js.
+
+## Como rodar
+Abra a pasta `site` com qualquer servidor estático. Para publicar, basta enviar o conteúdo da pasta `site` para a hospedagem (GitHub Pages, Netlify, Vercel ou Cloudflare Pages).
+
+## Configurações rápidas
+- WhatsApp, Instagram e links do Google: `site/assets/js/main.js`
+- Data da promoção: `promoEnd` em `site/assets/js/main.js`
+- Dias sem atendimento e horários: `site/assets/js/agendamento.js`
+- Logo: `site/assets/img/logo-es.svg`

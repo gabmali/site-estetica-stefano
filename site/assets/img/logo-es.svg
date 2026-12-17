@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9CF93"/><stop offset=".45" stop-color="#C9A15B"/><stop offset="1" stop-color="#9C7536"/>
+    </linearGradient>
+  </defs>
+  <path d="M86 26 C104 36 110 60 100 80 C90 100 64 106 46 96" fill="none" stroke="url(#g)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M46 96 C30 88 20 70 24 52 C27 40 36 34 44 36 C52 38 54 46 50 54 L40 74" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="22" y="86" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="74" font-weight="500" fill="url(#g)">E</text>
+  <text x="50" y="98" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="66" font-weight="600" fill="url(#g)">S</text>
+  <g transform="translate(88 22) scale(.55)" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M0 8 C-4 -2 -3 -12 0 -18 C3 -12 4 -2 0 8Z"/>
+    <path d="M0 8 C-8 4 -14 -4 -16 -12 C-8 -10 -3 -4 0 8Z"/>
+    <path d="M0 8 C8 4 14 -4 16 -12 C8 -10 3 -4 0 8Z"/>
+  </g>
+</svg>

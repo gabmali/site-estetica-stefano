@@ -2,6 +2,8 @@
 
 Site oficial da clínica de estética Emanuelle Stefano, em Barueri/SP.
 
+🌸 **No ar:** https://emanuelle-stefano-clinica.pages.dev
+
 ## Páginas
 - **Início:** apresentação com flor de lótus em 3D, procedimentos em carrossel, resultados e depoimentos
 - **Tratamentos:** catálogo completo com descrição, benefícios, duração e valores
@@ -14,7 +16,10 @@ Site oficial da clínica de estética Emanuelle Stefano, em Barueri/SP.
 HTML, CSS e JavaScript puros, sem etapa de build. Cena 3D feita com Three.js.
 
 ## Como rodar
-Abra a pasta `site` com qualquer servidor estático. Para publicar, basta enviar o conteúdo da pasta `site` para a hospedagem (GitHub Pages, Netlify, Vercel ou Cloudflare Pages).
+Abra a pasta `site` com qualquer servidor estático.
+
+## Publicação
+O site é publicado no **Cloudflare Pages** (projeto `emanuelle-stefano-clinica`), ligado a este repositório: cada alteração enviada para a branch `main` é publicada automaticamente. Configuração: sem comando de build, pasta de saída `site`.
 
 ## Configurações rápidas
 - WhatsApp, Instagram e links do Google: `site/assets/js/main.js`

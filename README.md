@@ -19,7 +19,7 @@ HTML, CSS e JavaScript puros, sem etapa de build. Cena 3D feita com Three.js.
 Abra a pasta `site` com qualquer servidor estático.
 
 ## Publicação
-O site é publicado no **Cloudflare Pages** (projeto `emanuelle-stefano-clinica`), ligado a este repositório: cada alteração enviada para a branch `main` é publicada automaticamente. Configuração: sem comando de build, pasta de saída `site`.
+O site é publicado no **Cloudflare Pages** (projeto `emanuelle-stefano-clinica`), ligado a este repositório: cada alteração enviada para a branch `main` é publicada automaticamente pelo aplicativo Cloudflare Workers and Pages do GitHub. Configuração: sem comando de build, pasta de saída `site`.
 
 ## Configurações rápidas
 - WhatsApp, Instagram e links do Google: `site/assets/js/main.js`

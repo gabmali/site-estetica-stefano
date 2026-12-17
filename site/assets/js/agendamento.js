@@ -70,7 +70,7 @@ const dias = [];
 const agoraMin = new Date().getHours() * 60 + new Date().getMinutes();
 for (let d = new Date(); dias.length < DIAS_A_MOSTRAR; d.setDate(d.getDate() + 1)) {
   const wd = d.getDay();
-  if (wd === 0 || wd === 6 || DIAS_FECHADOS.includes(iso(d))) continue;
+  if (wd === 0 || DIAS_FECHADOS.includes(iso(d))) continue;
   // hoje só aparece se ainda houver algum horário com 1h de antecedência
   if (iso(d) === iso(new Date()) && agoraMin + 60 > FECHA - INTERVALO) continue;
   dias.push(new Date(d));

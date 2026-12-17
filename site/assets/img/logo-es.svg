@@ -8,9 +8,13 @@
   <path d="M46 96 C30 88 20 70 24 52 C27 40 36 34 44 36 C52 38 54 46 50 54 L40 74" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-linecap="round"/>
   <text x="22" y="86" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="74" font-weight="500" fill="url(#g)">E</text>
   <text x="50" y="98" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="66" font-weight="600" fill="url(#g)">S</text>
-  <g transform="translate(88 22) scale(.55)" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linejoin="round">
-    <path d="M0 8 C-4 -2 -3 -12 0 -18 C3 -12 4 -2 0 8Z"/>
-    <path d="M0 8 C-8 4 -14 -4 -16 -12 C-8 -10 -3 -4 0 8Z"/>
-    <path d="M0 8 C8 4 14 -4 16 -12 C8 -10 3 -4 0 8Z"/>
+  <!-- borboleta -->
+  <g transform="translate(88 20) rotate(12) scale(.55)" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-1.5 -2 C-6 -14 -18 -20 -21 -13 C-24 -6 -14 0 -1.5 0Z"/>
+    <path d="M1.5 -2 C6 -14 18 -20 21 -13 C24 -6 14 0 1.5 0Z"/>
+    <path d="M-1.5 1 C-10 2 -17 8 -14 13 C-11 17 -4 11 -1.5 4Z"/>
+    <path d="M1.5 1 C10 2 17 8 14 13 C11 17 4 11 1.5 4Z"/>
+    <path d="M0 -6 L0 9" stroke-width="3"/>
+    <path d="M-0.5 -6 C-2 -11 -4 -14 -7 -16 M0.5 -6 C2 -11 4 -14 7 -16" stroke-width="1.6"/>
   </g>
 </svg>

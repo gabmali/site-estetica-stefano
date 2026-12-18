@@ -5,7 +5,7 @@ Site oficial da clínica de estética Emanuelle Stefano, em Barueri/SP.
 🌸 **No ar:** https://emanuelle-stefano-clinica.pages.dev
 
 ## Páginas
-- **Início:** apresentação com flor de lótus em 3D, procedimentos em carrossel, resultados e depoimentos
+- **Início:** apresentação com a logo da clínica em destaque, procedimentos em carrossel, resultados e depoimentos
 - **Tratamentos:** catálogo completo com descrição, benefícios, duração e valores
 - **Resultados:** fotos reais de antes e depois (limpeza de pele e massagem modeladora)
 - **Sobre:** a profissional, o espaço e avaliações de clientes
@@ -13,7 +13,7 @@ Site oficial da clínica de estética Emanuelle Stefano, em Barueri/SP.
 - **Agendamento:** a cliente escolhe procedimento, dia e horário, e o pedido chega pronto no WhatsApp
 
 ## Tecnologias
-HTML, CSS e JavaScript puros, sem etapa de build. Cena 3D feita com Three.js.
+HTML, CSS e JavaScript puros, sem etapa de build e sem bibliotecas externas.
 
 ## Como rodar
 Abra a pasta `site` com qualquer servidor estático.

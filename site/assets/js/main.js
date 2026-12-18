@@ -325,3 +325,29 @@ if (mapEl) {
 // o aviso aparece ao entrar em qualquer página até a pessoa aceitar; depois não aparece mais
 if (store.get(CK) !== "aceito") setTimeout(showBanner, 1200);
 $$("[data-cookie-prefs]").forEach(b => b.addEventListener("click", showBanner));
+
+/* ========= Logo 3D do topo (página inicial) =========
+   Cópias da logo empilhadas atrás da face formam a espessura dourada;
+   o CSS gira o conjunto e o mouse inclina levemente. */
+const logo3d = $(".l3d");
+if (logo3d) {
+  const face = $(".face", logo3d), CAMADAS = 14;
+  for (let i = 1; i <= CAMADAS; i++) {
+    const c = face.cloneNode();
+    c.className = "depth" + (i === CAMADAS ? " back" : "");
+    c.style.setProperty("--z", i * 1.1);
+    logo3d.prepend(c);
+  }
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    const hero = $(".hero");
+    hero.addEventListener("pointermove", e => {
+      const r = hero.getBoundingClientRect();
+      logo3d.style.setProperty("--ly", `${((e.clientX - r.left) / r.width - .5) * 30}deg`);
+      logo3d.style.setProperty("--lx", `${(.5 - (e.clientY - r.top) / r.height) * 18}deg`);
+    });
+    hero.addEventListener("pointerleave", () => {
+      logo3d.style.setProperty("--ly", "0deg");
+      logo3d.style.setProperty("--lx", "0deg");
+    });
+  }
+}

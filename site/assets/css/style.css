@@ -80,15 +80,28 @@ header.scrolled{background:rgba(255,250,248,.72);backdrop-filter:blur(16px) satu
 /* logo da clínica em destaque no topo da página inicial */
 .hero-logo{position:absolute;right:5%;top:50%;width:min(40vw,calc(100vw - 660px),500px);aspect-ratio:1;transform:translateY(-50%);z-index:1;pointer-events:none}
 .hero-logo .glow{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(closest-side,rgba(246,205,211,.75),rgba(246,205,211,.25) 60%,transparent)}
-.hero-logo .mk{position:absolute;inset:14%;animation:heroFloat 6s ease-in-out infinite}
-.hero-logo .mk img{width:100%;height:100%;filter:drop-shadow(0 18px 28px rgba(156,117,54,.28))}
+.hero-logo .mk{position:absolute;inset:14%;perspective:1100px;animation:heroFloat 6s ease-in-out infinite}
+/* logo em 3D: a face dourada na frente e camadas mais escuras atrás formam a espessura */
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --lx{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --ly{syntax:"<angle>";inherits:false;initial-value:0deg}
+.l3d{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--lx)) rotateY(calc(var(--spin) + var(--ly)));animation:logoSpin 10s ease-in-out infinite;transition:--lx .5s ease-out,--ly .5s ease-out}
+.l3d img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:visible}
+.l3d .face{transform:translateZ(1px)}
+.l3d .depth{transform:translateZ(calc(var(--z) * -1px));filter:brightness(.62) saturate(1.15)}
+.l3d .depth.back{filter:brightness(.45) saturate(1.1) drop-shadow(0 22px 26px rgba(120,80,40,.3))}
+.hero-logo .shadow{position:absolute;left:24%;right:24%;bottom:6%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(156,117,54,.28),transparent);animation:shadowPulse 6s ease-in-out infinite}
+@keyframes logoSpin{0%,100%{--spin:-24deg}50%{--spin:24deg}}
+@keyframes shadowPulse{50%{transform:scaleX(.86);opacity:.7}}
 .hero-logo i{position:absolute;border-radius:50%;animation:heroFloat 7s ease-in-out infinite}
 .hero-logo .p1{width:11%;height:11%;left:2%;top:10%;background:radial-gradient(circle at 32% 28%,#fff,#F6D6DC 50%,#D99AA7)}
 .hero-logo .p2{width:6%;height:6%;right:4%;top:18%;background:radial-gradient(circle at 32% 28%,#FFF1CF,#DDB774 50%,#A9823F);animation-delay:-2s}
 .hero-logo .p3{width:5%;height:5%;right:10%;bottom:12%;background:radial-gradient(circle at 32% 28%,#fff,#F6D6DC 50%,#D99AA7);animation-delay:-4s}
 .hero-logo .p4{width:4%;height:4%;left:10%;bottom:18%;background:radial-gradient(circle at 32% 28%,#FFF1CF,#DDB774 50%,#A9823F);animation-delay:-1s}
 @keyframes heroFloat{50%{translate:0 -12px}}
-@media (prefers-reduced-motion:reduce){.hero-logo .mk,.hero-logo i{animation:none}}
+/* com "reduzir movimento" ligado: pérolas e flutuação param; a logo só balança bem devagar,
+   para o 3D continuar visível (a regra geral mais abaixo desliga todas as animações) */
+@media (prefers-reduced-motion:reduce){.hero-logo .l3d{animation:logoSpin 18s ease-in-out infinite!important}}
 /* tablet e celular: logo centralizada acima do texto */
 @media (max-width:900px){
   .hero{--lg:min(70vw,360px);align-items:flex-end;padding-top:calc(96px + var(--lg))}
@@ -853,7 +866,7 @@ footer{position:relative;z-index:2;padding:64px 0 110px;border-top:1px solid var
 .wa-float{transition:bottom .35s cubic-bezier(.2,.8,.2,1)}
 .ck-open .wa-float{bottom:calc(var(--ck-h,90px) + 16px)}
 .ck-open{padding-bottom:var(--ck-h,90px)}
-/* flor de lótus (imagem, sem 3D) no topo das páginas internas */
+/* símbolo da logo (imagem, sem 3D) no topo das páginas internas */
 .hero-lotus{position:absolute;z-index:1;right:3%;top:96px;width:min(26vw,320px);height:auto;pointer-events:none;filter:drop-shadow(0 18px 30px rgba(168,92,108,.18));animation:lotusFloat 7s ease-in-out infinite}
 @keyframes lotusFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (max-width:1100px){.hero-lotus{width:min(24vw,240px);right:1%}}
@@ -873,3 +886,7 @@ footer{position:relative;z-index:2;padding:64px 0 110px;border-top:1px solid var
 .logo-mark{width:58px;height:58px;flex:none}
 @media (max-width:560px){.logo-mark{width:48px;height:48px}.logo{gap:8px}}
 .not-found{min-height:72vh;display:flex;align-items:center}.nf-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+/* símbolo da logo no lugar da flor nas páginas internas (quadrado, com brilho rosado atrás) */
+.hero-lotus{aspect-ratio:1;border-radius:50%;padding:4%;background:radial-gradient(closest-side,rgba(246,205,211,.7),rgba(246,205,211,.2) 65%,transparent);filter:drop-shadow(0 14px 22px rgba(156,117,54,.22))}
+@media (min-width:761px){.hero-lotus{top:74px;width:min(15vw,200px)}}
+@media (max-width:760px){.hero-lotus{width:150px;margin-left:-75px;top:74px}}
